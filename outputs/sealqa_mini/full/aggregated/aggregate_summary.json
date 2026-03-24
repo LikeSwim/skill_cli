@@ -1,0 +1,10 @@
+{
+  "experiment_name": "full",
+  "benchmark_name": "sealqa_mini",
+  "num_runs": 4,
+  "mean_final_best_score": 1.0,
+  "std_final_best_score": 0.0,
+  "mean_acceptance_precision": 1.0,
+  "mean_worst_step_drop": 0.0,
+  "mean_avg_regression_rate": 0.0
+}

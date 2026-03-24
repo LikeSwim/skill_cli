@@ -1,0 +1,2 @@
+{"id": "numeric_regression_basic", "input": {"context": "Average hourly earnings increased 4.1 percent in July.", "field": "average hourly earnings", "period": "July", "expected_unit": "percent"}, "expected": {"value": "4.1", "unit": "percent", "period": "July"}}
+{"id": "numeric_regression_simple_field", "input": {"context": "Personal income advanced 0.3 percent in December.", "field": "personal income", "period": "December", "expected_unit": "percent"}, "expected": {"value": "0.3", "unit": "percent", "period": "December"}}

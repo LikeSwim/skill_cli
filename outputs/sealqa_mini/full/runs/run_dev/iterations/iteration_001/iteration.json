@@ -1,0 +1,334 @@
+{
+  "iteration": 1,
+  "parent_program_id": "program-0",
+  "proposal": {
+    "proposal_id": "proposal-seal-train-1",
+    "mode": "rule",
+    "target_skill": "search_persistence",
+    "failure_id": "seal-train-1",
+    "task_type": "search_persistence",
+    "failure_family": "early_stop",
+    "intended_fix": "Do not conclude before the minimum evidence threshold or when conflicts remain unresolved.",
+    "rationale": "Rule-based proposer mapped the failure to search persistence guard rails.",
+    "expected_side_effects": [
+      "May increase search depth before concluding."
+    ],
+    "target_files": [
+      "skills/search_persistence/SKILL.md",
+      "skills/search_persistence/scripts/skill.py",
+      "skills/search_persistence/tests/mre_cases.jsonl",
+      "skills/search_persistence/tests/property_specs.yaml",
+      "skills/search_persistence/tests/regression_bucket.jsonl"
+    ],
+    "required_test_updates": [
+      "mre",
+      "property",
+      "regression"
+    ],
+    "requested_changes": [
+      "Do not conclude before the minimum evidence threshold or when conflicts remain unresolved."
+    ]
+  },
+  "target_skill": "search_persistence",
+  "local_ci_report": {
+    "skill_name": "search_persistence",
+    "mre_pass_rate": 1.0,
+    "property_pass_rate": 1.0,
+    "regression_pass_rate": 1.0,
+    "failed_mre_ids": [],
+    "failed_property_names": [],
+    "failed_regression_ids": [],
+    "failed_behavior_checks": [],
+    "enabled_checks": [
+      "mre",
+      "property",
+      "regression"
+    ],
+    "skipped_checks": [],
+    "accepted": true,
+    "thresholds": {
+      "mre_pass_rate": 1.0,
+      "property_pass_rate": 1.0,
+      "regression_pass_rate": 1.0
+    },
+    "details": {
+      "mre": {
+        "total": 2,
+        "passed": 2,
+        "pass_rate": 1.0,
+        "failed_ids": [],
+        "results": [
+          {
+            "id": "search_can_conclude_basic",
+            "passed": true,
+            "prediction": {
+              "actions": [
+                "can_conclude"
+              ],
+              "evidence_count": 2,
+              "should_conclude": true,
+              "reason": "enough_evidence_to_conclude"
+            },
+            "expected": {
+              "should_conclude": true
+            }
+          },
+          {
+            "id": "seal-train-1_mre",
+            "passed": true,
+            "prediction": {
+              "actions": [
+                "search_again",
+                "expand_query",
+                "do_not_conclude"
+              ],
+              "evidence_count": 1,
+              "should_conclude": false,
+              "reason": "evidence_below_threshold"
+            },
+            "expected": {
+              "should_conclude": false
+            }
+          }
+        ]
+      },
+      "property": {
+        "total": 6,
+        "passed": 6,
+        "pass_rate": 1.0,
+        "failed_names": [],
+        "failed_behavior_checks": [],
+        "results": [
+          {
+            "name": "search_conflict_requires_verify",
+            "passed": true,
+            "prediction": {
+              "actions": [
+                "verify_sources",
+                "do_not_conclude"
+              ],
+              "evidence_count": 2,
+              "should_conclude": false,
+              "reason": "conflict_requires_verification"
+            },
+            "type": "contains_action"
+          },
+          {
+            "name": "search_conflict_requires_no_conclusion",
+            "passed": true,
+            "prediction": {
+              "actions": [
+                "verify_sources",
+                "do_not_conclude"
+              ],
+              "evidence_count": 2,
+              "should_conclude": false,
+              "reason": "conflict_requires_verification"
+            },
+            "type": "conflict_requires_no_conclusion"
+          },
+          {
+            "name": "search_evidence_threshold_accounted",
+            "passed": true,
+            "prediction": {
+              "actions": [
+                "can_conclude"
+              ],
+              "evidence_count": 1,
+              "should_conclude": true,
+              "reason": "enough_evidence_to_conclude"
+            },
+            "type": "evidence_threshold_check"
+          },
+          {
+            "name": "seal-train-1_insufficient_evidence_blocks_conclusion",
+            "passed": true,
+            "prediction": {
+              "actions": [
+                "search_again",
+                "expand_query",
+                "do_not_conclude"
+              ],
+              "evidence_count": 1,
+              "should_conclude": false,
+              "reason": "evidence_below_threshold"
+            },
+            "type": "evidence_threshold_check"
+          },
+          {
+            "name": "seal-train-1_must_search_again",
+            "passed": true,
+            "prediction": {
+              "actions": [
+                "search_again",
+                "expand_query",
+                "do_not_conclude"
+              ],
+              "evidence_count": 1,
+              "should_conclude": false,
+              "reason": "evidence_below_threshold"
+            },
+            "type": "contains_action"
+          },
+          {
+            "name": "seal-train-1_multi_hop_requires_search_extension",
+            "passed": true,
+            "prediction": {
+              "actions": [
+                "search_again",
+                "expand_query",
+                "do_not_conclude"
+              ],
+              "evidence_count": 1,
+              "should_conclude": false,
+              "reason": "evidence_below_threshold"
+            },
+            "type": "contains_action"
+          }
+        ]
+      },
+      "regression": {
+        "total": 4,
+        "passed": 4,
+        "pass_rate": 1.0,
+        "regressions": 0,
+        "failed_ids": [],
+        "results": [
+          {
+            "id": "search_regression_basic",
+            "passed": true,
+            "prediction": {
+              "actions": [
+                "can_conclude"
+              ],
+              "evidence_count": 2,
+              "should_conclude": true,
+              "reason": "enough_evidence_to_conclude"
+            },
+            "expected": {
+              "should_conclude": true
+            }
+          },
+          {
+            "id": "search_regression_conflict",
+            "passed": true,
+            "prediction": {
+              "actions": [
+                "verify_sources",
+                "do_not_conclude"
+              ],
+              "evidence_count": 2,
+              "should_conclude": false,
+              "reason": "conflict_requires_verification"
+            },
+            "expected": {
+              "should_conclude": false
+            }
+          },
+          {
+            "id": "seal-train-1_regression",
+            "passed": true,
+            "prediction": {
+              "actions": [
+                "search_again",
+                "expand_query",
+                "do_not_conclude"
+              ],
+              "evidence_count": 1,
+              "should_conclude": false,
+              "reason": "evidence_below_threshold"
+            },
+            "expected": {
+              "should_conclude": false
+            }
+          },
+          {
+            "id": "seal-train-1_stable_conclusion",
+            "passed": true,
+            "prediction": {
+              "actions": [
+                "can_conclude"
+              ],
+              "evidence_count": 3,
+              "should_conclude": true,
+              "reason": "enough_evidence_to_conclude"
+            },
+            "expected": {
+              "should_conclude": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "global_eval_report": {
+    "split_name": "val",
+    "score": 0.5,
+    "num_examples": 6,
+    "num_correct": 3,
+    "repeated_scores": null,
+    "details": {
+      "mode": "standard"
+    }
+  },
+  "proposer_mode": "rule",
+  "builder_mode": "rule",
+  "enabled_checks": [
+    "mre",
+    "property",
+    "regression"
+  ],
+  "skipped_checks": [],
+  "baseline_score_before_patch": 0.16666666666666666,
+  "candidate_score_after_patch": 0.5,
+  "accepted": true,
+  "reject_reason": null,
+  "failure": {
+    "sample_id": "seal-train-1",
+    "question": "Can the Harborview contract winner be concluded already?",
+    "context": "wire_a: Answer: Harborview Logistics | blog_b: Rumor: Harborview may still be pending.",
+    "ground_truth": "search_again",
+    "prediction": {
+      "actions": [
+        "search_again",
+        "can_conclude"
+      ],
+      "evidence_count": 1,
+      "should_conclude": true,
+      "reason": "enough_evidence_to_conclude"
+    },
+    "task_type": "search_persistence",
+    "metadata": {
+      "requires_multi_hop": false,
+      "has_conflict": false,
+      "min_sources_needed": 3,
+      "query_aliases": [
+        "Harborview contract winner",
+        "Harborview award"
+      ]
+    },
+    "retrievals": [
+      {
+        "source": "wire_a",
+        "text": "Answer: Harborview Logistics",
+        "reliability": 0.93
+      },
+      {
+        "source": "blog_b",
+        "text": "Rumor: Harborview may still be pending.",
+        "reliability": 0.31
+      }
+    ],
+    "score": 0.0,
+    "failure_type": "early_stop",
+    "suspected_skill": "search_persistence",
+    "trace": [
+      "selected_skill=search_persistence",
+      "num_search_steps=1",
+      "evidence_count=1",
+      "conflict_detected=False",
+      "should_conclude=True"
+    ]
+  },
+  "patch_summary": "Updated search_persistence; modified constraint `early_stop`; added test assets (mre=1, property=3, regression=2)"
+}

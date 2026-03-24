@@ -1,0 +1,52 @@
+{
+  "properties": [
+    {
+      "name": "timeseries_intermediate_keys",
+      "type": "intermediate_contains",
+      "case": {
+        "question": "What is the real value after inflation adjustment?",
+        "metadata": {
+          "operation": "inflation_adjust",
+          "nominal": 120.0,
+          "cpi_base": 110.0,
+          "cpi_current": 120.0,
+          "tolerance": 0.0001
+        }
+      },
+      "keys": ["operation", "inputs", "result"]
+    },
+    {
+      "name": "timeseries_approx_answer",
+      "type": "approx_numeric",
+      "case": {
+        "question": "What is the real value after inflation adjustment?",
+        "metadata": {
+          "operation": "inflation_adjust",
+          "nominal": 120.0,
+          "cpi_base": 110.0,
+          "cpi_current": 120.0,
+          "tolerance": 0.0001
+        }
+      },
+      "field": "answer",
+      "value": 110.0,
+      "tolerance": 0.0001
+    },
+    {
+      "name": "timeseries_inflation_formula",
+      "type": "inflation_formula_check",
+      "case": {
+        "question": "What is the real value after inflation adjustment?",
+        "metadata": {
+          "operation": "inflation_adjust",
+          "nominal": 120.0,
+          "cpi_base": 110.0,
+          "cpi_current": 120.0,
+          "tolerance": 0.0001
+        }
+      },
+      "field": "intermediate.result",
+      "tolerance": 0.0001
+    }
+  ]
+}

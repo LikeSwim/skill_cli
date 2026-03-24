@@ -1,0 +1,10 @@
+Failure case:
+{failure_json}
+
+The failure may include retrievals, search traces, conflict flags, and evidence counts.
+
+History:
+{history_json}
+
+Skill inventory:
+{skills_json}

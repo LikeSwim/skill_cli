@@ -1,0 +1,41 @@
+{
+  "experiment_name": "full",
+  "benchmark_name": "officeqa_mini",
+  "run_id": "run_dev",
+  "total_iterations": 3,
+  "num_accepted": 2,
+  "num_rejected": 0,
+  "acceptance_precision": 1.0,
+  "final_best_score": 1.0,
+  "worst_step_drop": 0.0,
+  "scores_by_iteration": [
+    {
+      "iteration": 0,
+      "score": 0.5
+    },
+    {
+      "iteration": 1,
+      "score": 0.6666666666666666
+    },
+    {
+      "iteration": 2,
+      "score": 1.0
+    },
+    {
+      "iteration": 3,
+      "score": 1.0
+    }
+  ],
+  "avg_regression_rate": 0.0,
+  "proposer_fallback_count": 0,
+  "builder_fallback_count": 0,
+  "local_ci_failures_by_type": {},
+  "reject_reasons_count": {
+    "no_failure": 1
+  },
+  "checks_usage_count": {
+    "mre": 3,
+    "property": 3,
+    "regression": 3
+  }
+}

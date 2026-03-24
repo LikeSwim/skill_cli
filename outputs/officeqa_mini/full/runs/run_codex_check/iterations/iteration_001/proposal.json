@@ -1,0 +1,27 @@
+{
+  "proposal_id": "proposal-office-train-2",
+  "mode": "rule",
+  "target_skill": "numeric_extraction",
+  "failure_id": "office-train-2",
+  "task_type": "numeric_extraction",
+  "failure_family": "wrong_field",
+  "intended_fix": "Bias candidate selection toward the requested field tokens.",
+  "rationale": "Rule-based proposer mapped the failure to numeric extraction heuristics.",
+  "expected_side_effects": [
+    "Could make extraction more selective."
+  ],
+  "target_files": [
+    "skills/numeric_extraction/SKILL.md",
+    "skills/numeric_extraction/scripts/skill.py",
+    "skills/numeric_extraction/tests/mre_cases.jsonl",
+    "skills/numeric_extraction/tests/property_specs.yaml",
+    "skills/numeric_extraction/tests/regression_bucket.jsonl"
+  ],
+  "required_test_updates": [
+    "mre",
+    "regression"
+  ],
+  "requested_changes": [
+    "Bias candidate selection toward the requested field tokens."
+  ]
+}

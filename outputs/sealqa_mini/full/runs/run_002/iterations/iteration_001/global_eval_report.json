@@ -1,0 +1,10 @@
+{
+  "split_name": "val",
+  "score": 0.5,
+  "num_examples": 6,
+  "num_correct": 3,
+  "repeated_scores": null,
+  "details": {
+    "mode": "standard"
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "skill_name": "source_verification",
+  "mre_pass_rate": 1.0,
+  "property_pass_rate": 1.0,
+  "regression_pass_rate": 1.0,
+  "failed_mre_ids": [],
+  "failed_property_names": [],
+  "failed_regression_ids": [],
+  "failed_behavior_checks": [],
+  "enabled_checks": [
+    "mre",
+    "property",
+    "regression"
+  ],
+  "skipped_checks": [],
+  "accepted": true,
+  "thresholds": {
+    "mre_pass_rate": 1.0,
+    "property_pass_rate": 1.0,
+    "regression_pass_rate": 1.0
+  },
+  "details": {
+    "mre": {
+      "total": 2,
+      "passed": 2,
+      "pass_rate": 1.0,
+      "failed_ids": [],
+      "results": [
+        {
+          "id": "verification_basic_high_reliability",
+          "passed": true,
+          "prediction": {
+            "selected_sources": [
+              "wire_a"
+            ],
+            "conflict_detected": false,
+            "verification_passed": true,
+            "answer_candidate": "Northbridge",
+            "reason": "single_consistent_answer"
+          },
+          "expected": {
+            "verification_passed": true,
+            "answer_candidate": "Northbridge"
+          }
+        },
+        {
+          "id": "seal-train-9_mre",
+          "passed": true,
+          "prediction": {
+            "selected_sources": [
+              "wire_b",
+              "wire_c"
+            ],
+            "conflict_detected": false,
+            "verification_passed": true,
+            "answer_candidate": "Northbridge",
+            "reason": "single_consistent_answer"
+          },
+          "expected": {
+            "verification_passed": true,
+            "answer_candidate": "Northbridge"
+          }
+        }
+      ]
+    },
+    "property": {
+      "total": 3,
+      "passed": 3,
+      "pass_rate": 1.0,
+      "failed_names": [],
+      "failed_behavior_checks": [],
+      "results": [
+        {
+          "name": "verification_prefers_high_reliability_when_first_is_best",
+          "passed": true,
+          "prediction": {
+            "selected_sources": [
+              "wire_a"
+            ],
+            "conflict_detected": false,
+            "verification_passed": true,
+            "answer_candidate": "Northbridge",
+            "reason": "single_consistent_answer"
+          },
+          "type": "preferred_source_reliability_check"
+        },
+        {
+          "name": "verification_requirement_is_satisfied_without_conflict",
+          "passed": true,
+          "prediction": {
+            "selected_sources": [
+              "wire_a"
+            ],
+            "conflict_detected": false,
+            "verification_passed": true,
+            "answer_candidate": "Northbridge",
+            "reason": "single_consistent_answer"
+          },
+          "type": "verification_required_check"
+        },
+        {
+          "name": "seal-train-9_low_reliability_source_not_preferred",
+          "passed": true,
+          "prediction": {
+            "selected_sources": [
+              "wire_b",
+              "wire_c"
+            ],
+            "conflict_detected": false,
+            "verification_passed": true,
+            "answer_candidate": "Northbridge",
+            "reason": "single_consistent_answer"
+          },
+          "type": "preferred_source_reliability_check"
+        }
+      ]
+    },
+    "regression": {
+      "total": 4,
+      "passed": 4,
+      "pass_rate": 1.0,
+      "regressions": 0,
+      "failed_ids": [],
+      "results": [
+        {
+          "id": "verification_regression_basic",
+          "passed": true,
+          "prediction": {
+            "selected_sources": [
+              "wire_a"
+            ],
+            "conflict_detected": false,
+            "verification_passed": true,
+            "answer_candidate": "Northbridge",
+            "reason": "single_consistent_answer"
+          },
+          "expected": {
+            "verification_passed": true,
+            "answer_candidate": "Northbridge"
+          }
+        },
+        {
+          "id": "verification_regression_consistent_pair",
+          "passed": true,
+          "prediction": {
+            "selected_sources": [
+              "wire_a"
+            ],
+            "conflict_detected": false,
+            "verification_passed": true,
+            "answer_candidate": "Lydon",
+            "reason": "single_consistent_answer"
+          },
+          "expected": {
+            "answer_candidate": "Lydon"
+          }
+        },
+        {
+          "id": "seal-train-9_regression",
+          "passed": true,
+          "prediction": {
+            "selected_sources": [
+              "wire_b",
+              "wire_c"
+            ],
+            "conflict_detected": false,
+            "verification_passed": true,
+            "answer_candidate": "Northbridge",
+            "reason": "single_consistent_answer"
+          },
+          "expected": {
+            "verification_passed": true,
+            "answer_candidate": "Northbridge"
+          }
+        },
+        {
+          "id": "seal-train-9_stable_high_reliability",
+          "passed": true,
+          "prediction": {
+            "selected_sources": [
+              "wire_a",
+              "wire_b"
+            ],
+            "conflict_detected": false,
+            "verification_passed": true,
+            "answer_candidate": "Northbridge",
+            "reason": "single_consistent_answer"
+          },
+          "expected": {
+            "verification_passed": true,
+            "answer_candidate": "Northbridge"
+          }
+        }
+      ]
+    }
+  }
+}

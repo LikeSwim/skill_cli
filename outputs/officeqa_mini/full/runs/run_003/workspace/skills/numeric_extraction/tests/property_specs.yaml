@@ -1,0 +1,62 @@
+{
+  "properties": [
+    {
+      "name": "numeric_source_span_nonempty",
+      "type": "field_nonempty",
+      "case": {
+        "context": "Average hourly earnings increased 4.1 percent in July.",
+        "field": "average hourly earnings",
+        "period": "July",
+        "expected_unit": "percent"
+      },
+      "field": "source_span"
+    },
+    {
+      "name": "numeric_period_passthrough",
+      "type": "equality",
+      "case": {
+        "context": "Average hourly earnings increased 4.1 percent in July.",
+        "field": "average hourly earnings",
+        "period": "July",
+        "expected_unit": "percent"
+      },
+      "field": "period",
+      "value": "July"
+    },
+    {
+      "name": "office-train-2_source_span_nonempty",
+      "type": "field_nonempty",
+      "case": {
+        "context": "In May nonfarm payrolls increased 180 thousand, and in June nonfarm payrolls increased 220 thousand.",
+        "field": "nonfarm payrolls",
+        "period": "June",
+        "expected_unit": "thousand"
+      },
+      "field": "source_span"
+    },
+    {
+      "name": "office-train-2_period_alignment",
+      "type": "equality",
+      "case": {
+        "context": "In May nonfarm payrolls increased 180 thousand, and in June nonfarm payrolls increased 220 thousand.",
+        "field": "nonfarm payrolls",
+        "period": "June",
+        "expected_unit": "thousand"
+      },
+      "field": "period",
+      "value": "June"
+    },
+    {
+      "name": "office-train-2_unit_match",
+      "type": "equality",
+      "case": {
+        "context": "In May nonfarm payrolls increased 180 thousand, and in June nonfarm payrolls increased 220 thousand.",
+        "field": "nonfarm payrolls",
+        "period": "June",
+        "expected_unit": "thousand"
+      },
+      "field": "unit",
+      "value": "thousand"
+    }
+  ]
+}

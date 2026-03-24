@@ -1,0 +1,9 @@
+{
+  "accepted": true,
+  "reason": "passed",
+  "local_ci_ok": true,
+  "global_delta": 0.5,
+  "required_delta": 0.05,
+  "score": 1.0,
+  "baseline_score": 0.5
+}

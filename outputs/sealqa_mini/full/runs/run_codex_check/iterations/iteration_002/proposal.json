@@ -1,0 +1,28 @@
+{
+  "proposal_id": "proposal-seal-train-9",
+  "mode": "rule",
+  "target_skill": "source_verification",
+  "failure_id": "seal-train-9",
+  "task_type": "source_verification",
+  "failure_family": "trusted_low_reliability_source",
+  "intended_fix": "Prefer higher-reliability sources before forming an answer candidate.",
+  "rationale": "Rule-based proposer mapped the failure to source verification guard rails.",
+  "expected_side_effects": [
+    "May reduce premature source selection."
+  ],
+  "target_files": [
+    "skills/source_verification/SKILL.md",
+    "skills/source_verification/scripts/skill.py",
+    "skills/source_verification/tests/mre_cases.jsonl",
+    "skills/source_verification/tests/property_specs.yaml",
+    "skills/source_verification/tests/regression_bucket.jsonl"
+  ],
+  "required_test_updates": [
+    "mre",
+    "property",
+    "regression"
+  ],
+  "requested_changes": [
+    "Prefer higher-reliability sources before forming an answer candidate."
+  ]
+}

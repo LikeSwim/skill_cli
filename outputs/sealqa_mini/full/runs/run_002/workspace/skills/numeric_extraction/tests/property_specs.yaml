@@ -1,0 +1,27 @@
+{
+  "properties": [
+    {
+      "name": "numeric_source_span_nonempty",
+      "type": "field_nonempty",
+      "case": {
+        "context": "Average hourly earnings increased 4.1 percent in July.",
+        "field": "average hourly earnings",
+        "period": "July",
+        "expected_unit": "percent"
+      },
+      "field": "source_span"
+    },
+    {
+      "name": "numeric_period_passthrough",
+      "type": "equality",
+      "case": {
+        "context": "Average hourly earnings increased 4.1 percent in July.",
+        "field": "average hourly earnings",
+        "period": "July",
+        "expected_unit": "percent"
+      },
+      "field": "period",
+      "value": "July"
+    }
+  ]
+}

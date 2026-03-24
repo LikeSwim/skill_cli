@@ -1,0 +1,1 @@
+{"id": "numeric_basic_percent", "input": {"context": "Average hourly earnings increased 4.1 percent in July.", "field": "average hourly earnings", "period": "July", "expected_unit": "percent"}, "expected": {"value": "4.1", "unit": "percent", "period": "July"}}

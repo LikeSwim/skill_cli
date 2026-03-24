@@ -1,0 +1,193 @@
+{
+  "skill_name": "numeric_extraction",
+  "mre_pass_rate": 1.0,
+  "property_pass_rate": 1.0,
+  "regression_pass_rate": 1.0,
+  "failed_mre_ids": [],
+  "failed_property_names": [],
+  "failed_regression_ids": [],
+  "enabled_checks": [
+    "mre",
+    "property",
+    "regression"
+  ],
+  "skipped_checks": [],
+  "accepted": true,
+  "thresholds": {
+    "mre_pass_rate": 1.0,
+    "property_pass_rate": 1.0,
+    "regression_pass_rate": 1.0
+  },
+  "details": {
+    "mre": {
+      "total": 2,
+      "passed": 2,
+      "pass_rate": 1.0,
+      "failed_ids": [],
+      "results": [
+        {
+          "id": "numeric_basic_percent",
+          "passed": true,
+          "prediction": {
+            "value": "4.1",
+            "unit": "percent",
+            "period": "July",
+            "source_span": "4.1 percent"
+          },
+          "expected": {
+            "value": "4.1",
+            "unit": "percent",
+            "period": "July"
+          }
+        },
+        {
+          "id": "office-train-2_mre",
+          "passed": true,
+          "prediction": {
+            "value": "220",
+            "unit": "thousand",
+            "period": "June",
+            "source_span": "220 thousand"
+          },
+          "expected": {
+            "value": "220",
+            "unit": "thousand",
+            "period": "June"
+          }
+        }
+      ]
+    },
+    "property": {
+      "total": 5,
+      "passed": 5,
+      "pass_rate": 1.0,
+      "failed_names": [],
+      "results": [
+        {
+          "name": "numeric_source_span_nonempty",
+          "passed": true,
+          "prediction": {
+            "value": "4.1",
+            "unit": "percent",
+            "period": "July",
+            "source_span": "4.1 percent"
+          },
+          "type": "field_nonempty"
+        },
+        {
+          "name": "numeric_period_passthrough",
+          "passed": true,
+          "prediction": {
+            "value": "4.1",
+            "unit": "percent",
+            "period": "July",
+            "source_span": "4.1 percent"
+          },
+          "type": "equality"
+        },
+        {
+          "name": "office-train-2_source_span_nonempty",
+          "passed": true,
+          "prediction": {
+            "value": "220",
+            "unit": "thousand",
+            "period": "June",
+            "source_span": "220 thousand"
+          },
+          "type": "field_nonempty"
+        },
+        {
+          "name": "office-train-2_period_alignment",
+          "passed": true,
+          "prediction": {
+            "value": "220",
+            "unit": "thousand",
+            "period": "June",
+            "source_span": "220 thousand"
+          },
+          "type": "equality"
+        },
+        {
+          "name": "office-train-2_unit_match",
+          "passed": true,
+          "prediction": {
+            "value": "220",
+            "unit": "thousand",
+            "period": "June",
+            "source_span": "220 thousand"
+          },
+          "type": "equality"
+        }
+      ]
+    },
+    "regression": {
+      "total": 4,
+      "passed": 4,
+      "pass_rate": 1.0,
+      "regressions": 0,
+      "failed_ids": [],
+      "results": [
+        {
+          "id": "numeric_regression_basic",
+          "passed": true,
+          "prediction": {
+            "value": "4.1",
+            "unit": "percent",
+            "period": "July",
+            "source_span": "4.1 percent"
+          },
+          "expected": {
+            "value": "4.1",
+            "unit": "percent",
+            "period": "July"
+          }
+        },
+        {
+          "id": "numeric_regression_simple_field",
+          "passed": true,
+          "prediction": {
+            "value": "0.3",
+            "unit": "percent",
+            "period": "December",
+            "source_span": "0.3 percent"
+          },
+          "expected": {
+            "value": "0.3",
+            "unit": "percent",
+            "period": "December"
+          }
+        },
+        {
+          "id": "office-train-2_regression",
+          "passed": true,
+          "prediction": {
+            "value": "220",
+            "unit": "thousand",
+            "period": "June",
+            "source_span": "220 thousand"
+          },
+          "expected": {
+            "value": "220",
+            "unit": "thousand",
+            "period": "June"
+          }
+        },
+        {
+          "id": "office-train-2_stable_period",
+          "passed": true,
+          "prediction": {
+            "value": "2.6",
+            "unit": "percent",
+            "period": "June",
+            "source_span": "2.6 percent"
+          },
+          "expected": {
+            "value": "2.6",
+            "unit": "percent",
+            "period": "June"
+          }
+        }
+      ]
+    }
+  }
+}

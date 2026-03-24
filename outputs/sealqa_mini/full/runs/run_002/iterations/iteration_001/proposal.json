@@ -1,0 +1,28 @@
+{
+  "proposal_id": "proposal-seal-train-1",
+  "mode": "rule",
+  "target_skill": "search_persistence",
+  "failure_id": "seal-train-1",
+  "task_type": "search_persistence",
+  "failure_family": "early_stop",
+  "intended_fix": "Do not conclude before the minimum evidence threshold or when conflicts remain unresolved.",
+  "rationale": "Rule-based proposer mapped the failure to search persistence guard rails.",
+  "expected_side_effects": [
+    "May increase search depth before concluding."
+  ],
+  "target_files": [
+    "skills/search_persistence/SKILL.md",
+    "skills/search_persistence/scripts/skill.py",
+    "skills/search_persistence/tests/mre_cases.jsonl",
+    "skills/search_persistence/tests/property_specs.yaml",
+    "skills/search_persistence/tests/regression_bucket.jsonl"
+  ],
+  "required_test_updates": [
+    "mre",
+    "property",
+    "regression"
+  ],
+  "requested_changes": [
+    "Do not conclude before the minimum evidence threshold or when conflicts remain unresolved."
+  ]
+}

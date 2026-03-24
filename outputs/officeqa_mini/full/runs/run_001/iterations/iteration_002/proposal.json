@@ -1,0 +1,28 @@
+{
+  "proposal_id": "proposal-office-train-9",
+  "mode": "rule",
+  "target_skill": "economic_timeseries_analysis",
+  "failure_id": "office-train-9",
+  "task_type": "timeseries_analysis",
+  "failure_family": "bad_alignment",
+  "intended_fix": "Align series points to the requested start and end periods before computing growth.",
+  "rationale": "Rule-based proposer mapped the failure to timeseries analysis heuristics.",
+  "expected_side_effects": [
+    "Could tighten validation of malformed metadata."
+  ],
+  "target_files": [
+    "skills/economic_timeseries_analysis/SKILL.md",
+    "skills/economic_timeseries_analysis/scripts/skill.py",
+    "skills/economic_timeseries_analysis/tests/mre_cases.jsonl",
+    "skills/economic_timeseries_analysis/tests/property_specs.yaml",
+    "skills/economic_timeseries_analysis/tests/regression_bucket.jsonl"
+  ],
+  "required_test_updates": [
+    "mre",
+    "property",
+    "regression"
+  ],
+  "requested_changes": [
+    "Align series points to the requested start and end periods before computing growth."
+  ]
+}

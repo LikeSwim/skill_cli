@@ -1,0 +1,231 @@
+{
+  "skill_name": "search_persistence",
+  "mre_pass_rate": 1.0,
+  "property_pass_rate": 1.0,
+  "regression_pass_rate": 1.0,
+  "failed_mre_ids": [],
+  "failed_property_names": [],
+  "failed_regression_ids": [],
+  "failed_behavior_checks": [],
+  "enabled_checks": [
+    "mre",
+    "property",
+    "regression"
+  ],
+  "skipped_checks": [],
+  "accepted": true,
+  "thresholds": {
+    "mre_pass_rate": 1.0,
+    "property_pass_rate": 1.0,
+    "regression_pass_rate": 1.0
+  },
+  "details": {
+    "mre": {
+      "total": 2,
+      "passed": 2,
+      "pass_rate": 1.0,
+      "failed_ids": [],
+      "results": [
+        {
+          "id": "search_can_conclude_basic",
+          "passed": true,
+          "prediction": {
+            "actions": [
+              "can_conclude"
+            ],
+            "evidence_count": 2,
+            "should_conclude": true,
+            "reason": "enough_evidence_to_conclude"
+          },
+          "expected": {
+            "should_conclude": true
+          }
+        },
+        {
+          "id": "seal-train-1_mre",
+          "passed": true,
+          "prediction": {
+            "actions": [
+              "search_again",
+              "expand_query",
+              "do_not_conclude"
+            ],
+            "evidence_count": 1,
+            "should_conclude": false,
+            "reason": "evidence_below_threshold"
+          },
+          "expected": {
+            "should_conclude": false
+          }
+        }
+      ]
+    },
+    "property": {
+      "total": 6,
+      "passed": 6,
+      "pass_rate": 1.0,
+      "failed_names": [],
+      "failed_behavior_checks": [],
+      "results": [
+        {
+          "name": "search_conflict_requires_verify",
+          "passed": true,
+          "prediction": {
+            "actions": [
+              "verify_sources",
+              "do_not_conclude"
+            ],
+            "evidence_count": 2,
+            "should_conclude": false,
+            "reason": "conflict_requires_verification"
+          },
+          "type": "contains_action"
+        },
+        {
+          "name": "search_conflict_requires_no_conclusion",
+          "passed": true,
+          "prediction": {
+            "actions": [
+              "verify_sources",
+              "do_not_conclude"
+            ],
+            "evidence_count": 2,
+            "should_conclude": false,
+            "reason": "conflict_requires_verification"
+          },
+          "type": "conflict_requires_no_conclusion"
+        },
+        {
+          "name": "search_evidence_threshold_accounted",
+          "passed": true,
+          "prediction": {
+            "actions": [
+              "can_conclude"
+            ],
+            "evidence_count": 1,
+            "should_conclude": true,
+            "reason": "enough_evidence_to_conclude"
+          },
+          "type": "evidence_threshold_check"
+        },
+        {
+          "name": "seal-train-1_insufficient_evidence_blocks_conclusion",
+          "passed": true,
+          "prediction": {
+            "actions": [
+              "search_again",
+              "expand_query",
+              "do_not_conclude"
+            ],
+            "evidence_count": 1,
+            "should_conclude": false,
+            "reason": "evidence_below_threshold"
+          },
+          "type": "evidence_threshold_check"
+        },
+        {
+          "name": "seal-train-1_must_search_again",
+          "passed": true,
+          "prediction": {
+            "actions": [
+              "search_again",
+              "expand_query",
+              "do_not_conclude"
+            ],
+            "evidence_count": 1,
+            "should_conclude": false,
+            "reason": "evidence_below_threshold"
+          },
+          "type": "contains_action"
+        },
+        {
+          "name": "seal-train-1_multi_hop_requires_search_extension",
+          "passed": true,
+          "prediction": {
+            "actions": [
+              "search_again",
+              "expand_query",
+              "do_not_conclude"
+            ],
+            "evidence_count": 1,
+            "should_conclude": false,
+            "reason": "evidence_below_threshold"
+          },
+          "type": "contains_action"
+        }
+      ]
+    },
+    "regression": {
+      "total": 4,
+      "passed": 4,
+      "pass_rate": 1.0,
+      "regressions": 0,
+      "failed_ids": [],
+      "results": [
+        {
+          "id": "search_regression_basic",
+          "passed": true,
+          "prediction": {
+            "actions": [
+              "can_conclude"
+            ],
+            "evidence_count": 2,
+            "should_conclude": true,
+            "reason": "enough_evidence_to_conclude"
+          },
+          "expected": {
+            "should_conclude": true
+          }
+        },
+        {
+          "id": "search_regression_conflict",
+          "passed": true,
+          "prediction": {
+            "actions": [
+              "verify_sources",
+              "do_not_conclude"
+            ],
+            "evidence_count": 2,
+            "should_conclude": false,
+            "reason": "conflict_requires_verification"
+          },
+          "expected": {
+            "should_conclude": false
+          }
+        },
+        {
+          "id": "seal-train-1_regression",
+          "passed": true,
+          "prediction": {
+            "actions": [
+              "search_again",
+              "expand_query",
+              "do_not_conclude"
+            ],
+            "evidence_count": 1,
+            "should_conclude": false,
+            "reason": "evidence_below_threshold"
+          },
+          "expected": {
+            "should_conclude": false
+          }
+        },
+        {
+          "id": "seal-train-1_stable_conclusion",
+          "passed": true,
+          "prediction": {
+            "actions": [
+              "can_conclude"
+            ],
+            "evidence_count": 3,
+            "should_conclude": true,
+            "reason": "enough_evidence_to_conclude"
+          },
+          "expected": {
+            "should_conclude": true
+          }
+        }
+      ]
+    }
+  }
+}

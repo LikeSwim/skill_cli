@@ -1,0 +1,7 @@
+{
+  "thresholds": {
+    "mre_pass_rate": 1.0,
+    "property_pass_rate": 1.0,
+    "regression_pass_rate": 1.0
+  }
+}

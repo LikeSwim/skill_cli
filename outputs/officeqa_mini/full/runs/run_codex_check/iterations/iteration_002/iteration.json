@@ -1,0 +1,365 @@
+{
+  "iteration": 2,
+  "parent_program_id": "program-1",
+  "proposal": {
+    "proposal_id": "proposal-office-train-9",
+    "mode": "rule",
+    "target_skill": "economic_timeseries_analysis",
+    "failure_id": "office-train-9",
+    "task_type": "timeseries_analysis",
+    "failure_family": "bad_alignment",
+    "intended_fix": "Align series points to the requested start and end periods before computing growth.",
+    "rationale": "Rule-based proposer mapped the failure to timeseries analysis heuristics.",
+    "expected_side_effects": [
+      "Could tighten validation of malformed metadata."
+    ],
+    "target_files": [
+      "skills/economic_timeseries_analysis/SKILL.md",
+      "skills/economic_timeseries_analysis/scripts/skill.py",
+      "skills/economic_timeseries_analysis/tests/mre_cases.jsonl",
+      "skills/economic_timeseries_analysis/tests/property_specs.yaml",
+      "skills/economic_timeseries_analysis/tests/regression_bucket.jsonl"
+    ],
+    "required_test_updates": [
+      "mre",
+      "property",
+      "regression"
+    ],
+    "requested_changes": [
+      "Align series points to the requested start and end periods before computing growth."
+    ]
+  },
+  "target_skill": "economic_timeseries_analysis",
+  "local_ci_report": {
+    "skill_name": "economic_timeseries_analysis",
+    "mre_pass_rate": 1.0,
+    "property_pass_rate": 1.0,
+    "regression_pass_rate": 1.0,
+    "failed_mre_ids": [],
+    "failed_property_names": [],
+    "failed_regression_ids": [],
+    "failed_behavior_checks": [],
+    "enabled_checks": [
+      "mre",
+      "property",
+      "regression"
+    ],
+    "skipped_checks": [],
+    "accepted": true,
+    "thresholds": {
+      "mre_pass_rate": 1.0,
+      "property_pass_rate": 1.0,
+      "regression_pass_rate": 1.0
+    },
+    "details": {
+      "mre": {
+        "total": 2,
+        "passed": 2,
+        "pass_rate": 1.0,
+        "failed_ids": [],
+        "results": [
+          {
+            "id": "timeseries_basic_inflation",
+            "passed": true,
+            "prediction": {
+              "answer": "110.0000",
+              "intermediate": {
+                "operation": "inflation_adjust",
+                "inputs": {
+                  "question": "What is the real value after inflation adjustment?",
+                  "nominal": 120.0,
+                  "cpi_base": 110.0,
+                  "cpi_current": 120.0
+                },
+                "result": 110.0
+              }
+            },
+            "expected": {
+              "answer": "110.0000"
+            }
+          },
+          {
+            "id": "office-train-9_mre",
+            "passed": true,
+            "prediction": {
+              "answer": "0.0800",
+              "intermediate": {
+                "operation": "growth_rate",
+                "inputs": {
+                  "question": "What was quarter-over-quarter GDP growth?",
+                  "start_value": 100.0,
+                  "end_value": 108.0,
+                  "start_period": "2024Q1",
+                  "end_period": "2024Q2"
+                },
+                "result": 0.08
+              }
+            },
+            "expected": {
+              "answer": "0.0800"
+            }
+          }
+        ]
+      },
+      "property": {
+        "total": 6,
+        "passed": 6,
+        "pass_rate": 1.0,
+        "failed_names": [],
+        "failed_behavior_checks": [],
+        "results": [
+          {
+            "name": "timeseries_intermediate_keys",
+            "passed": true,
+            "prediction": {
+              "answer": "110.0000",
+              "intermediate": {
+                "operation": "inflation_adjust",
+                "inputs": {
+                  "question": "What is the real value after inflation adjustment?",
+                  "nominal": 120.0,
+                  "cpi_base": 110.0,
+                  "cpi_current": 120.0
+                },
+                "result": 110.0
+              }
+            },
+            "type": "intermediate_contains"
+          },
+          {
+            "name": "timeseries_approx_answer",
+            "passed": true,
+            "prediction": {
+              "answer": "110.0000",
+              "intermediate": {
+                "operation": "inflation_adjust",
+                "inputs": {
+                  "question": "What is the real value after inflation adjustment?",
+                  "nominal": 120.0,
+                  "cpi_base": 110.0,
+                  "cpi_current": 120.0
+                },
+                "result": 110.0
+              }
+            },
+            "type": "approx_numeric"
+          },
+          {
+            "name": "timeseries_inflation_formula",
+            "passed": true,
+            "prediction": {
+              "answer": "110.0000",
+              "intermediate": {
+                "operation": "inflation_adjust",
+                "inputs": {
+                  "question": "What is the real value after inflation adjustment?",
+                  "nominal": 120.0,
+                  "cpi_base": 110.0,
+                  "cpi_current": 120.0
+                },
+                "result": 110.0
+              }
+            },
+            "type": "inflation_formula_check"
+          },
+          {
+            "name": "office-train-9_intermediate_keys",
+            "passed": true,
+            "prediction": {
+              "answer": "0.0800",
+              "intermediate": {
+                "operation": "growth_rate",
+                "inputs": {
+                  "question": "What was quarter-over-quarter GDP growth?",
+                  "start_value": 100.0,
+                  "end_value": 108.0,
+                  "start_period": "2024Q1",
+                  "end_period": "2024Q2"
+                },
+                "result": 0.08
+              }
+            },
+            "type": "intermediate_contains"
+          },
+          {
+            "name": "office-train-9_approx_answer",
+            "passed": true,
+            "prediction": {
+              "answer": "0.0800",
+              "intermediate": {
+                "operation": "growth_rate",
+                "inputs": {
+                  "question": "What was quarter-over-quarter GDP growth?",
+                  "start_value": 100.0,
+                  "end_value": 108.0,
+                  "start_period": "2024Q1",
+                  "end_period": "2024Q2"
+                },
+                "result": 0.08
+              }
+            },
+            "type": "approx_numeric"
+          },
+          {
+            "name": "office-train-9_growth_formula",
+            "passed": true,
+            "prediction": {
+              "answer": "0.0800",
+              "intermediate": {
+                "operation": "growth_rate",
+                "inputs": {
+                  "question": "What was quarter-over-quarter GDP growth?",
+                  "start_value": 100.0,
+                  "end_value": 108.0,
+                  "start_period": "2024Q1",
+                  "end_period": "2024Q2"
+                },
+                "result": 0.08
+              }
+            },
+            "type": "growth_formula_check"
+          }
+        ]
+      },
+      "regression": {
+        "total": 3,
+        "passed": 3,
+        "pass_rate": 1.0,
+        "regressions": 0,
+        "failed_ids": [],
+        "results": [
+          {
+            "id": "timeseries_regression_inflation",
+            "passed": true,
+            "prediction": {
+              "answer": "110.0000",
+              "intermediate": {
+                "operation": "inflation_adjust",
+                "inputs": {
+                  "question": "What is the real value after inflation adjustment?",
+                  "nominal": 120.0,
+                  "cpi_base": 110.0,
+                  "cpi_current": 120.0
+                },
+                "result": 110.0
+              }
+            },
+            "expected": {
+              "answer": "110.0000"
+            }
+          },
+          {
+            "id": "office-train-9_regression",
+            "passed": true,
+            "prediction": {
+              "answer": "0.0800",
+              "intermediate": {
+                "operation": "growth_rate",
+                "inputs": {
+                  "question": "What was quarter-over-quarter GDP growth?",
+                  "start_value": 100.0,
+                  "end_value": 108.0,
+                  "start_period": "2024Q1",
+                  "end_period": "2024Q2"
+                },
+                "result": 0.08
+              }
+            },
+            "expected": {
+              "answer": "0.0800"
+            }
+          },
+          {
+            "id": "office-train-9_stable_inflation",
+            "passed": true,
+            "prediction": {
+              "answer": "110.0000",
+              "intermediate": {
+                "operation": "inflation_adjust",
+                "inputs": {
+                  "question": "What is the real value after inflation adjustment?",
+                  "nominal": 120.0,
+                  "cpi_base": 110.0,
+                  "cpi_current": 120.0
+                },
+                "result": 110.0
+              }
+            },
+            "expected": {
+              "answer": "110.0000"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "global_eval_report": {
+    "split_name": "val",
+    "score": 1.0,
+    "num_examples": 6,
+    "num_correct": 6,
+    "repeated_scores": null,
+    "details": {
+      "mode": "standard"
+    }
+  },
+  "proposer_mode": "rule",
+  "builder_mode": "rule",
+  "enabled_checks": [
+    "mre",
+    "property",
+    "regression"
+  ],
+  "skipped_checks": [],
+  "baseline_score_before_patch": 0.6666666666666666,
+  "candidate_score_after_patch": 1.0,
+  "accepted": true,
+  "reject_reason": null,
+  "failure": {
+    "sample_id": "office-train-9",
+    "question": "What was quarter-over-quarter GDP growth?",
+    "context": "GDP moved from 100 in 2024Q1 to 108 in 2024Q2.",
+    "ground_truth": "0.0800",
+    "prediction": {
+      "answer": "-0.0800",
+      "intermediate": {
+        "operation": "growth_rate",
+        "inputs": {
+          "question": "What was quarter-over-quarter GDP growth?",
+          "start_value": 108.0,
+          "end_value": 100.0,
+          "start_period": "2024Q1",
+          "end_period": "2024Q2"
+        },
+        "result": -0.08
+      }
+    },
+    "task_type": "timeseries_analysis",
+    "metadata": {
+      "operation": "growth_rate",
+      "series": [
+        {
+          "period": "2024Q2",
+          "value": 108.0
+        },
+        {
+          "period": "2024Q1",
+          "value": 100.0
+        }
+      ],
+      "start_period": "2024Q1",
+      "end_period": "2024Q2",
+      "tolerance": 0.0001
+    },
+    "retrievals": null,
+    "score": 0.0,
+    "failure_type": "incorrect_answer",
+    "suspected_skill": "economic_timeseries_analysis",
+    "trace": [
+      "selected_skill=economic_timeseries_analysis",
+      "key_inputs=operation:growth_rate|series_len:2",
+      "key_outputs=answer:-0.0800|result:-0.08"
+    ]
+  },
+  "patch_summary": "Updated economic_timeseries_analysis; modified constraint `bad_alignment`; added test assets (mre=1, property=3, regression=2)"
+}

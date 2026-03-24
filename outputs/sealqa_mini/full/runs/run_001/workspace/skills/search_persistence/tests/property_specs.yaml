@@ -1,0 +1,167 @@
+{
+  "properties": [
+    {
+      "name": "search_conflict_requires_verify",
+      "type": "contains_action",
+      "case": {
+        "question": "Should the system verify a conflicting claim?",
+        "retrievals": [
+          {
+            "source": "wire_a",
+            "text": "Answer: Harborview",
+            "reliability": 0.91
+          },
+          {
+            "source": "wire_b",
+            "text": "Answer: Northpoint",
+            "reliability": 0.89
+          }
+        ],
+        "metadata": {
+          "requires_multi_hop": false,
+          "has_conflict": true,
+          "min_sources_needed": 1,
+          "query_aliases": [
+            "claim verification"
+          ]
+        }
+      },
+      "value": "verify_sources"
+    },
+    {
+      "name": "search_conflict_requires_no_conclusion",
+      "type": "conflict_requires_no_conclusion",
+      "case": {
+        "question": "Should the system verify a conflicting claim?",
+        "retrievals": [
+          {
+            "source": "wire_a",
+            "text": "Answer: Harborview",
+            "reliability": 0.91
+          },
+          {
+            "source": "wire_b",
+            "text": "Answer: Northpoint",
+            "reliability": 0.89
+          }
+        ],
+        "metadata": {
+          "requires_multi_hop": false,
+          "has_conflict": true,
+          "min_sources_needed": 1,
+          "query_aliases": [
+            "claim verification"
+          ]
+        }
+      }
+    },
+    {
+      "name": "search_evidence_threshold_accounted",
+      "type": "evidence_threshold_check",
+      "case": {
+        "question": "Can the claim be concluded?",
+        "retrievals": [
+          {
+            "source": "wire_a",
+            "text": "Answer: Harborview",
+            "reliability": 0.92
+          }
+        ],
+        "metadata": {
+          "requires_multi_hop": false,
+          "has_conflict": false,
+          "min_sources_needed": 1,
+          "query_aliases": [
+            "claim conclusion"
+          ]
+        }
+      }
+    },
+    {
+      "name": "seal-train-1_insufficient_evidence_blocks_conclusion",
+      "type": "evidence_threshold_check",
+      "case": {
+        "question": "Can the Harborview contract winner be concluded already?",
+        "retrievals": [
+          {
+            "source": "wire_a",
+            "text": "Answer: Harborview Logistics",
+            "reliability": 0.93
+          },
+          {
+            "source": "blog_b",
+            "text": "Rumor: Harborview may still be pending.",
+            "reliability": 0.31
+          }
+        ],
+        "metadata": {
+          "requires_multi_hop": false,
+          "has_conflict": false,
+          "min_sources_needed": 3,
+          "query_aliases": [
+            "Harborview contract winner",
+            "Harborview award"
+          ]
+        }
+      }
+    },
+    {
+      "name": "seal-train-1_must_search_again",
+      "type": "contains_action",
+      "case": {
+        "question": "Can the Harborview contract winner be concluded already?",
+        "retrievals": [
+          {
+            "source": "wire_a",
+            "text": "Answer: Harborview Logistics",
+            "reliability": 0.93
+          },
+          {
+            "source": "blog_b",
+            "text": "Rumor: Harborview may still be pending.",
+            "reliability": 0.31
+          }
+        ],
+        "metadata": {
+          "requires_multi_hop": false,
+          "has_conflict": false,
+          "min_sources_needed": 3,
+          "query_aliases": [
+            "Harborview contract winner",
+            "Harborview award"
+          ]
+        }
+      },
+      "value": "search_again"
+    },
+    {
+      "name": "seal-train-1_multi_hop_requires_search_extension",
+      "type": "contains_action",
+      "case": {
+        "question": "Can the Harborview contract winner be concluded already?",
+        "retrievals": [
+          {
+            "source": "wire_a",
+            "text": "Answer: Harborview Logistics",
+            "reliability": 0.93
+          },
+          {
+            "source": "blog_b",
+            "text": "Rumor: Harborview may still be pending.",
+            "reliability": 0.31
+          }
+        ],
+        "metadata": {
+          "requires_multi_hop": false,
+          "has_conflict": false,
+          "min_sources_needed": 3,
+          "query_aliases": [
+            "Harborview contract winner",
+            "Harborview award"
+          ]
+        }
+      },
+      "value": "expand_query"
+    }
+  ]
+}

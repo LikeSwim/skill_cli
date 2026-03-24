@@ -1,0 +1,277 @@
+{
+  "iteration": 1,
+  "parent_program_id": "program-0",
+  "proposal": {
+    "proposal_id": "proposal-office-train-2",
+    "mode": "rule",
+    "target_skill": "numeric_extraction",
+    "failure_id": "office-train-2",
+    "task_type": "numeric_extraction",
+    "failure_family": "wrong_field",
+    "intended_fix": "Bias candidate selection toward the requested field tokens.",
+    "rationale": "Rule-based proposer mapped the failure to numeric extraction heuristics.",
+    "expected_side_effects": [
+      "Could make extraction more selective."
+    ],
+    "target_files": [
+      "skills/numeric_extraction/SKILL.md",
+      "skills/numeric_extraction/scripts/skill.py",
+      "skills/numeric_extraction/tests/mre_cases.jsonl",
+      "skills/numeric_extraction/tests/property_specs.yaml",
+      "skills/numeric_extraction/tests/regression_bucket.jsonl"
+    ],
+    "required_test_updates": [
+      "mre",
+      "regression"
+    ],
+    "requested_changes": [
+      "Bias candidate selection toward the requested field tokens."
+    ]
+  },
+  "target_skill": "numeric_extraction",
+  "local_ci_report": {
+    "skill_name": "numeric_extraction",
+    "mre_pass_rate": 1.0,
+    "property_pass_rate": 1.0,
+    "regression_pass_rate": 1.0,
+    "failed_mre_ids": [],
+    "failed_property_names": [],
+    "failed_regression_ids": [],
+    "failed_behavior_checks": [],
+    "enabled_checks": [
+      "mre",
+      "property",
+      "regression"
+    ],
+    "skipped_checks": [],
+    "accepted": true,
+    "thresholds": {
+      "mre_pass_rate": 1.0,
+      "property_pass_rate": 1.0,
+      "regression_pass_rate": 1.0
+    },
+    "details": {
+      "mre": {
+        "total": 2,
+        "passed": 2,
+        "pass_rate": 1.0,
+        "failed_ids": [],
+        "results": [
+          {
+            "id": "numeric_basic_percent",
+            "passed": true,
+            "prediction": {
+              "value": "4.1",
+              "unit": "percent",
+              "period": "July",
+              "source_span": "4.1 percent"
+            },
+            "expected": {
+              "value": "4.1",
+              "unit": "percent",
+              "period": "July"
+            }
+          },
+          {
+            "id": "office-train-2_mre",
+            "passed": true,
+            "prediction": {
+              "value": "220",
+              "unit": "thousand",
+              "period": "June",
+              "source_span": "220 thousand"
+            },
+            "expected": {
+              "value": "220",
+              "unit": "thousand",
+              "period": "June"
+            }
+          }
+        ]
+      },
+      "property": {
+        "total": 5,
+        "passed": 5,
+        "pass_rate": 1.0,
+        "failed_names": [],
+        "failed_behavior_checks": [],
+        "results": [
+          {
+            "name": "numeric_source_span_nonempty",
+            "passed": true,
+            "prediction": {
+              "value": "4.1",
+              "unit": "percent",
+              "period": "July",
+              "source_span": "4.1 percent"
+            },
+            "type": "field_nonempty"
+          },
+          {
+            "name": "numeric_period_passthrough",
+            "passed": true,
+            "prediction": {
+              "value": "4.1",
+              "unit": "percent",
+              "period": "July",
+              "source_span": "4.1 percent"
+            },
+            "type": "equality"
+          },
+          {
+            "name": "office-train-2_source_span_nonempty",
+            "passed": true,
+            "prediction": {
+              "value": "220",
+              "unit": "thousand",
+              "period": "June",
+              "source_span": "220 thousand"
+            },
+            "type": "field_nonempty"
+          },
+          {
+            "name": "office-train-2_period_alignment",
+            "passed": true,
+            "prediction": {
+              "value": "220",
+              "unit": "thousand",
+              "period": "June",
+              "source_span": "220 thousand"
+            },
+            "type": "equality"
+          },
+          {
+            "name": "office-train-2_unit_match",
+            "passed": true,
+            "prediction": {
+              "value": "220",
+              "unit": "thousand",
+              "period": "June",
+              "source_span": "220 thousand"
+            },
+            "type": "equality"
+          }
+        ]
+      },
+      "regression": {
+        "total": 4,
+        "passed": 4,
+        "pass_rate": 1.0,
+        "regressions": 0,
+        "failed_ids": [],
+        "results": [
+          {
+            "id": "numeric_regression_basic",
+            "passed": true,
+            "prediction": {
+              "value": "4.1",
+              "unit": "percent",
+              "period": "July",
+              "source_span": "4.1 percent"
+            },
+            "expected": {
+              "value": "4.1",
+              "unit": "percent",
+              "period": "July"
+            }
+          },
+          {
+            "id": "numeric_regression_simple_field",
+            "passed": true,
+            "prediction": {
+              "value": "0.3",
+              "unit": "percent",
+              "period": "December",
+              "source_span": "0.3 percent"
+            },
+            "expected": {
+              "value": "0.3",
+              "unit": "percent",
+              "period": "December"
+            }
+          },
+          {
+            "id": "office-train-2_regression",
+            "passed": true,
+            "prediction": {
+              "value": "220",
+              "unit": "thousand",
+              "period": "June",
+              "source_span": "220 thousand"
+            },
+            "expected": {
+              "value": "220",
+              "unit": "thousand",
+              "period": "June"
+            }
+          },
+          {
+            "id": "office-train-2_stable_period",
+            "passed": true,
+            "prediction": {
+              "value": "2.6",
+              "unit": "percent",
+              "period": "June",
+              "source_span": "2.6 percent"
+            },
+            "expected": {
+              "value": "2.6",
+              "unit": "percent",
+              "period": "June"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "global_eval_report": {
+    "split_name": "val",
+    "score": 0.6666666666666666,
+    "num_examples": 6,
+    "num_correct": 4,
+    "repeated_scores": null,
+    "details": {
+      "mode": "standard"
+    }
+  },
+  "proposer_mode": "rule",
+  "builder_mode": "rule",
+  "enabled_checks": [
+    "mre",
+    "property",
+    "regression"
+  ],
+  "skipped_checks": [],
+  "baseline_score_before_patch": 0.5,
+  "candidate_score_after_patch": 0.6666666666666666,
+  "accepted": true,
+  "reject_reason": null,
+  "failure": {
+    "sample_id": "office-train-2",
+    "question": "What were nonfarm payrolls in June?",
+    "context": "In May nonfarm payrolls increased 180 thousand, and in June nonfarm payrolls increased 220 thousand.",
+    "ground_truth": "220",
+    "prediction": {
+      "value": "180",
+      "unit": "thousand",
+      "period": "June",
+      "source_span": "180 thousand"
+    },
+    "task_type": "numeric_extraction",
+    "metadata": {
+      "field": "nonfarm payrolls",
+      "period": "June",
+      "unit": "thousand"
+    },
+    "retrievals": null,
+    "score": 0.0,
+    "failure_type": "incorrect_answer",
+    "suspected_skill": "numeric_extraction",
+    "trace": [
+      "selected_skill=numeric_extraction",
+      "key_inputs=field:nonfarm payrolls|period:June|unit:thousand",
+      "key_outputs=value:180|unit:thousand|period:June"
+    ]
+  },
+  "patch_summary": "Updated numeric_extraction; modified constraint `wrong_field`; added test assets (mre=1, property=3, regression=2)"
+}

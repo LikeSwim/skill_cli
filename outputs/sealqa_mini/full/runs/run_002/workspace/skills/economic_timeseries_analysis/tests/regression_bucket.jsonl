@@ -1,0 +1,1 @@
+{"id": "timeseries_regression_inflation", "input": {"question": "What is the real value after inflation adjustment?", "metadata": {"operation": "inflation_adjust", "nominal": 120.0, "cpi_base": 110.0, "cpi_current": 120.0, "tolerance": 0.0001}}, "expected": {"answer": "110.0000"}}

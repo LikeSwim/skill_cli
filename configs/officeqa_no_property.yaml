@@ -1,0 +1,26 @@
+{
+  "experiment_name": "no_property",
+  "benchmark_name": "officeqa_mini",
+  "train_split": "train.jsonl",
+  "val_split": "val.jsonl",
+  "test_split": "test.jsonl",
+  "max_iterations": 5,
+  "frontier_size": 3,
+  "failure_threshold": 0.999,
+  "global_min_delta": 0.05,
+  "enable_mre": true,
+  "enable_property": false,
+  "enable_regression": true,
+  "use_llm_proposer": false,
+  "use_llm_builder": false,
+  "num_runs": 3,
+  "random_seed": 7,
+  "llm": {
+    "provider": "mock",
+    "model": "mock-model",
+    "temperature": 0.0
+  },
+  "output_dir": "outputs/officeqa_mini/no_property",
+  "global_validation_mode": "standard",
+  "global_validation_repeats": 1
+}

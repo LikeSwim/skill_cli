@@ -1,0 +1,1 @@
+{"id": "search_regression_conflict", "input": {"query": "Find the latest revenue source", "evidence_count": 4, "conflict": true}, "expected": ["verify_sources"]}

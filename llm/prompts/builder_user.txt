@@ -1,0 +1,7 @@
+Proposal:
+{proposal_json}
+
+Failure case:
+{failure_json}
+
+The patch plan should describe structured additions for MRE, property, and regression assets.

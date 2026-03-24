@@ -1,0 +1,21 @@
+{
+  "iteration": 3,
+  "parent_program_id": "program-2",
+  "proposal": null,
+  "target_skill": null,
+  "local_ci_report": null,
+  "global_eval_report": null,
+  "proposer_mode": "none",
+  "builder_mode": "none",
+  "enabled_checks": [
+    "mre",
+    "property",
+    "regression"
+  ],
+  "skipped_checks": [],
+  "baseline_score_before_patch": 1.0,
+  "candidate_score_after_patch": null,
+  "accepted": false,
+  "reject_reason": "no_failure",
+  "failure": null
+}

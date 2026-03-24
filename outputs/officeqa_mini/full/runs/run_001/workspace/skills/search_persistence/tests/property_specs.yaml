@@ -1,0 +1,14 @@
+{
+  "properties": [
+    {
+      "name": "search_conflict_requires_verify",
+      "type": "contains_action",
+      "case": {
+        "query": "Find the latest revenue source",
+        "evidence_count": 4,
+        "conflict": true
+      },
+      "value": "verify_sources"
+    }
+  ]
+}
